@@ -1,5 +1,5 @@
 #baseURL: https://yuanhes.com/
-languageCode: en-us
+locale: en-US
 title: "Yuanhe's Homepage" 
 theme: PaperMod
 pagination:
