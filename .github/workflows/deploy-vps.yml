@@ -5,27 +5,36 @@ on:
       - main
   workflow_dispatch:
 
+concurrency:
+  group: deploy-vps
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repo
+        uses: actions/checkout@v7
         with:
           submodules: true
           fetch-depth: 0
+
       - name: Install Hugo
-        uses: peaceiris/actions-hugo@v2
+        uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: 'latest'
           extended: true
+
       - name: Build
         run: hugo --minify --baseURL https://yuanhes.com/
+
       - name: Deploy via rsync
-        uses: burnett01/rsync-deployments@6.0.0
+        uses: easingthemes/ssh-deploy@v6.0.3
         with:
-          switches: -avz --delete
-          path: public/
-          remote_path: ${{ secrets.VPS_PATH }}
-          remote_host: ${{ secrets.VPS_IP }}
-          remote_user: ${{ secrets.VPS_USER }}
-          remote_key: ${{ secrets.VPS_SSH_KEY }}
+          SSH_PRIVATE_KEY: ${{ secrets.VPS_SSH_KEY }}
+          REMOTE_HOST: ${{ secrets.VPS_IP }}
+          REMOTE_USER: ${{ secrets.VPS_USER }}
+          TARGET: ${{ secrets.VPS_PATH }}
+          SOURCE: public/
+          ARGS: -avz --delete
