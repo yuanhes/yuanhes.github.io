@@ -142,8 +142,8 @@ menus:
       weight: 50
 
 services:
-  disqus:
-    shortname: yuanhes
+  # disqus:
+  #   shortname: yuanhes
   googleAnalytics:
     id: G-GXPSD54DME
 
